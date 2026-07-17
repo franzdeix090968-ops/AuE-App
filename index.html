@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuE-App</title>
+<meta name="theme-color" content="#0d477b">
+<meta name="application-name" content="AuE-App">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AuE-App">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="excel.js"></script>
+<script src="app.js" defer></script>
+
+</head>
+<body>
+<header><h1>AuE-App <small>v2.6 PWA</small></h1></header>
+<main>
+<section class="card booking-card">
+<form id="entryForm">
+  <div class="booking-grid">
+    <div class="field">
+      <label for="datum">Datum</label>
+      <input type="text" id="datum" maxlength="5" inputmode="numeric" placeholder="tt.MM" required>
+    </div>
+
+    <div class="type-column">
+      <span class="column-label"></span>
+      <label class="type-toggle" for="bookingTypeToggle">
+        <span id="typeCaption" class="type-caption">Ausgabe</span>
+        <input type="checkbox" id="bookingTypeToggle" role="switch" aria-label="Zwischen Ausgabe und Einnahme umschalten" aria-checked="false">
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label for="geschaeft">Geschäft</label>
+      <input type="text" id="geschaeft" list="geschaeftListe" autocomplete="off" required>
+      <datalist id="geschaeftListe"></datalist>
+    </div>
+
+    <div class="field">
+      <label for="betrag">Betrag (€)</label>
+      <input type="number" id="betrag" step="0.01" min="0" inputmode="decimal" placeholder="optional">
+    </div>
+
+    <div class="field full-row">
+      <label for="text">Text</label>
+      <input type="text" id="text">
+    </div>
+
+    <div class="triple-row">
+      <div class="field field-kst">
+        <label for="kst">Kostenstelle</label>
+        <select id="kst"><option>Büro</option><option>Material</option><option>Werkstatt</option><option>Fahrzeug</option><option>Reise</option><option>Privat</option><option>Sonstiges</option></select>
+      </div>
+
+      <div class="field field-ust">
+        <label for="ust">USt.</label>
+        <select id="ust"><option>0 %</option><option>5 %</option><option>10 %</option><option>13 %</option><option selected>20 %</option><option>100 %</option></select>
+      </div>
+
+      <div class="field field-ustamt">
+        <label for="betragUst">Betrag USt.</label>
+        <input type="number" id="betragUst" step="0.01" readonly>
+      </div>
+    </div>
+
+        <div class="buttons">
+    <button type="button" id="openExcel">📂 Excel öffnen</button>
+    <button type="submit">➕ Eintrag hinzufügen</button>
+    <button type="button" id="saveExcel">💾 Excel speichern</button>
+  </div>
+</form>
+</section>
+<section class="card">
+<h2>Status</h2>
+<p id="status">Noch keine Excel-Datei geöffnet.</p>
+<p id="pendingCount">Ungespeicherte Einträge: 0</p>
+<p class="close-note">Nach erfolgreichem Speichern versucht die App, sich automatisch zu schließen.</p>
+</section>
+</main>
+<nav>
+<button id="navNeu">📝<br>Neu</button>
+<button id="navListe">📋<br>Liste</button>
+<button id="navStatistik">📊<br>Statistik</button>
+</nav>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
+
+</body></html>

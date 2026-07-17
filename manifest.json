@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "AuE-App – Ausgaben und Einnahmen",
+  "short_name": "AuE-App",
+  "description": "Mobile Erfassung von Ausgaben und Einnahmen mit Excel-Export",
+  "lang": "de-AT",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0d477b",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
